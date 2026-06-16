@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阿华饮料 – 大巴窑本地饮料店</title>
+  <meta name="description" content="阿华饮料，位于大巴窑，提供各式传统与现代饮料。天天营业，欢迎光临！">
+  <meta property="og:title" content="阿华饮料">
+  <meta property="og:description" content="大巴窑的本地饮料好去处，每天10am至6pm为您服务。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8721C;
+      --orange-dark: #C45A0E;
+      --orange-light: #FFF0E0;
+      --brown: #5C3317;
+      --brown-mid: #8B5E3C;
+      --cream: #FDF6EC;
+      --cream-dark: #F5E8D0;
+      --text-dark: #2C1A0E;
+      --text-mid: #5A3E28;
+      --text-light: #8B6F55;
+      --white: #FFFFFF;
+      --shadow: 0 4px 20px rgba(92,51,23,0.12);
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--brown);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream-dark);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(145deg, var(--brown) 0%, #7A3F1A 50%, var(--orange-dark) 100%);
+      color: var(--white);
+      padding: 70px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+    }
+
+    .hero-emoji {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    #hero h1 {
+      font-size: clamp(2.4rem, 8vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      color: var(--cream-dark);
+      margin-bottom: 36px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 400;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 34px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+    }
+
+    .btn-whatsapp i { font-size: 1.3rem; }
+
+    .hero-badge {
+      margin-top: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-size: 0.88rem;
+      color: var(--cream-dark);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-badge i { color: var(--orange); }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 60px 20px;
+    }
+
+    .section-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: var(--orange-light);
+      color: var(--orange-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--brown);
+      margin-bottom: 24px;
+      line-height: 1.3;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--white);
+    }
+
+    .about-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 32px;
+      border-left: 5px solid var(--orange);
+      box-shadow: var(--shadow);
+    }
+
+    .about-card p {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .about-card p + p { margin-top: 14px; }
+
+    .about-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .about-icon-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      color: var(--brown-mid);
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(92,51,23,0.08);
+    }
+
+    .about-icon-item i { color: var(--orange); }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--cream);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--orange);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(92,51,23,0.16);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--orange-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.6rem;
+      color: var(--orange);
+    }
+
+    .service-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .service-price {
+      font-size: 1rem;
+      color: var(--orange-dark);
+      font-weight: 600;
+    }
+
+    /* ── HOURS ── */
+    #hours {
+      background: var(--white);
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid var(--cream-dark);
+      transition: background 0.15s;
+    }
+
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table tr:hover { background: var(--orange-light); }
+
+    .hours-table td {
+      padding: 14px 12px;
+      font-size: 1rem;
+      color: var(--text-mid);
+    }
+
+    .hours-table .day-name {
+      font-weight: 700;
+      color: var(--brown);
+      width: 40%;
+    }
+
+    .hours-table .time-slot {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .badge-open {
+      display: inline-block;
+      background: #D4F5DF;
+      color: #1A7A3F;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-left: 8px;
+    }
+
+    .badge-closed {
+      display: inline-block;
+      background: #FFE0E0;
+      color: #C0392B;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .hours-note {
+      margin-top: 18px;
+      background: var(--orange-light);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--orange-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── LOCATION ── */
+    #location {
+      background: var(--cream);
+    }
+
+    .location-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .location-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .location-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .location-row i {
+      color: var(--orange);
+      font-size: 1.2rem;
+      margin-top: 3px;
+      min-width: 22px;
+    }
+
+    .location-row span {
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .location-row strong {
+      color: var(--brown);
+    }
+
+    .map-wrapper {
+      width: 100%;
+      height: 250px;
+      background: var(--cream-dark);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, var(--brown) 0%, var(--orange-dark) 100%);
+      text-align: center;
+      color: var(--white);
+    }
+
+    #contact .section-title { color: var(--white); }
+    #contact .section-label {
+      background: rgba(255,255,255,0.15);
+      color: var(--cream);
+    }
+
+    .contact-sub {
+      color: var(--cream-dark);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .btn-phone:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      color: var(--text-light);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    footer strong { color: var(--cream); }
+
+    footer .footer-brand {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* ── SCROLL REVEAL AESTHETIC ── */
+    .fade-in {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">阿<span>华</span>饮料</div>
+    <ul class="nav-links">
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#services">服务</a></li>
+      <li><a href="#hours">营业时间</a></li>
+      <li><a href="#location">地点</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <span class="hero-emoji">☕</span>
+    <h1>阿华饮料</h1>
+    <p class="hero-tagline">大巴窑的人情味饮料站 — 每天用一杯好饮料，为您的日子加温。</p>
+    <a href="https://wa.me/6591281003" class="btn-whatsapp" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp 联系我们
+    </a>
+    <div class="hero-badge">
+      <i class="fa-solid fa-clock"></i> 每天 10:00 – 18:00 营业
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <span class="section-label">关于我们</span>
+      <h2 class="section-title">一杯饮料，一份情意</h2>
+      <div class="about-card">
+        <p>
+          阿华饮料是大巴窑（DV）街坊最熟悉的饮料小店，多年来用真材实料的饮料陪伴着每一位顾客。无论是早上的提神一杯，还是午后的消暑好物，我们用心调制每一杯。
+        </p>
+        <p>
+          我们相信好饮料不需要复杂——只需要用心与诚意。欢迎您随时光临，让我们用一杯饮料为您的一天带来满满的活力！
+        </p>
+        <div class="about-icons">
+          <div class="about-icon-item"><i class="fa-solid fa-mug-hot"></i> 现做饮料</div>
+          <div class="about-icon-item"><i class="fa-solid fa-heart"></i> 用心调制</div>
+          <div class="about-icon-item"><i class="fa-solid fa-calendar-check"></i> 七天营业</div>
+          <div class="about-icon-item"><i class="fa-solid fa-location-dot"></i> 大巴窑</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <span class="section-label">我们的服务</span>
+      <h2 class="section-title">为您提供的饮品</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-mug-hot"></i>
+          </div>
+          <div class="service-name">饮料</div>
+          <div class="service-price">欢迎询价</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-blender-phone"></i>
+          </div>
+          <div class="service-name">冷热饮料</div>
+          <div class="service-price">各种口味</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="service-name">特饮推介</div>
+          <div class="service-price">每日精选</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="section-inner">
+      <span class="section-label">营业时间</span>
+      <h2 class="section-title">我们随时恭候您</h2>
+      <table class="hours-table">
+        <tbody>
+          <tr>
+            <td class="day-name">星期一 <span class="badge-open">开门</span></td>
+            <td class="time-slot">10:00 – 18:00</td>
+          </tr>
+          <tr>
+            <td class="day-name">星期二 <span class="badge-open">开门</span></td>
+            <td class="time-slot">10:00 – 18:00</td>
+          </tr>
+          <tr>
+            <td class="day-name">星期三 <span class="badge-open">开门</span></td>
+            <td class="time-slot">10:00 – 18:00</td>
+          </tr>
+          <tr>
+            <td class="day-name">星期四 <span class="badge-open">开门</span></td>
+            <td class="time-slot">10:00 – 18:00</td>
+          </tr>
+          <tr>
+            <td class="day-name">星期五 <span class="badge-open">开门</span></td>
+            <td class="time-slot">10:00 – 18:00</td>
+          </tr>
+          <tr>
+            <td class="day-name">星期六 <span class="badge-open">开门</span></td>
+            <td class="time-slot">10:00 – 18:00</td>
+          </tr>
+          <tr>
+            <td class="day-name">星期日 <span class="badge-open">开门</span></td>
+            <td class="time-slot">10:00 – 18:00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hours-note">
+        <i class="fa-solid fa-circle-info"></i>
+        七天全年无休为您服务！如有特殊假期变动，请提前通过 WhatsApp 询问。
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="section-inner">
+      <span class="section-label">我们的位置</span>
+      <h2 class="section-title">来找我们喝一杯</h2>
+      <div class="location-card">
+        <div class="location-info">
+          <div class="location-row">
+            <i class="fa-solid fa-location-dot"></i>
+            <span><strong>地址：</strong>大巴窑 (Toa Payoh), DV, 新加坡</span>
+          </div>
+          <div class="location-row">
+            <i class="fa-solid fa-clock"></i>
+            <span><strong>营业时间：</strong>每天 10:00 am – 6:00 pm</span>
+          </div>
+          <div class="location-row">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span><strong>WhatsApp：</strong><a href="https://wa.me/6591281003" style="color:var(--orange);text-decoration:none;font-weight:600;">+65 9128 1003</a></span>
+          </div>
+        </div>
+        <div class="map-wrapper">
+          <iframe
+            src="https://maps.google.com/maps?q=大巴窑 DV Singapore&output=embed"
+            allowfullscreen
+            loading="lazy"
+            title="阿华饮料地图">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <span class="section-label">联系我们</span>
+      <h2 class="section-title">随时联络阿华</h2>
+      <p class="contact-sub">有任何询问、外卖或特别需求，欢迎直接 WhatsApp 或致电联系我们，我们很乐意为您服务！</p>
+      <div class="contact-buttons">
+        <a href="https://wa.me/6591281003" class="btn-whatsapp" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp 我们
+        </a>
+        <a href="tel:+6591281003" class="btn-phone">
+          <i class="fa-solid fa-phone"></i> 91281003
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>阿华饮料</strong> · 大巴窑, DV, 新加坡</p>
+    <p>营业时间：每天 10:00 – 18:00 &nbsp;|&nbsp; <a href="tel:+6591281003" style="color:var(--orange);text-decoration:none;">+65 9128 1003</a></p>
+    <p style="margin-top:10px;">© 2026 阿华饮料. All rights reserved. Proudly listed on <span class="footer-brand">ShopFront SG</span>.</p>
+  </footer>
+
+</body>
+</html>
